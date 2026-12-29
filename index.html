@@ -201,6 +201,51 @@ body:has(.paper) :is(.wrap,#root,.paper,.ink){padding:0;margin:auto;width:100%;m
 .ink .charlist button{min-width:0;overflow-wrap:anywhere}
 .ink .charlist{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
 @media(max-width:600px){.ink .families button{padding:8px;font-size:14px}.ink .charlist{grid-template-columns:repeat(4,minmax(0,1fr))}.ink .composer{padding:10px 4px}.ink .groups button{font-size:13px;padding:7px 11px}.ink .charlist small{font-size:11px}}
+</style><style>body:has(.wt) #guide{display:none}
+.wt{margin:auto;max-width:870px;color:#204941;--leaf:#146756}
+.wt h1{margin:5px 0;font: bold clamp(31px,6vw,54px) Georgia}
+.wt .heroNew div{flex:1}
+.wt .heroNew img{width:27%}
+.wt h2{margin:14px 0;font-size:23px}
+.wt .heroNew button,.topW button,.actionsW button:not(.primary){background:#fff;border:1px solid #dce7df}
+.wt button{padding:10px 14px;min-height:40px}
+.wt .resume{margin:15px 0;width:100%}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.modes button{background:#e1f1dc;border-radius:23px;padding:24px;align-items:flex-start;flex-direction:column;text-align:left}
+.modes button:nth-child(2){background:#ffebc5}
+.modes button:nth-child(3){background:#e9e3f9}
+.modes b{font-size:20px}.modes span{font-weight:400}.modes strong{margin-top:auto}
+.wt details{margin:13px 0;padding:13px 16px;border-radius:15px;background:white;font-size:14px}
+.wt summary{cursor:pointer;font-weight:bold}
+.topW,.scoreW,.actionsW{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.topW>b{font:bold 24px Georgia}
+.scoreW{margin:14px auto;padding:10px 18px;border-radius:20px;background:#d7efe5}
+.scoreW div{display:flex;gap:8px;align-items:center;font-weight:bold}
+.scoreW b{font-size:24px}
+.scoreW span{font:bold 12px Arial;letter-spacing:1px}
+.scoreW img{width:40px}
+.fieldW{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+#wtBoard,#rackW{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;background:#bedbd0;padding:10px;border-radius:20px}
+#wtBoard button,#rackW button{padding:0;aspect-ratio:1;min-height:0;min-width:0;display:grid;place-items:center;gap:0;border-radius:8px;background:#f5faf7;font-size:clamp(14px,4.7vw,23px);font-weight:bold;transform:none;touch-action:manipulation}
+#wtBoard .gold{background:#fff1cd;font-size:13px;color:#9b601a}
+#wtBoard .fixed{background:#287664;color:white}
+#wtBoard .recent{background:#53477a;color:white}
+#wtBoard .tip{background:#96e7ad;outline:2px dashed #217048;outline-offset:-3px}
+#wtBoard .put,#rackW button{background:#ffda8d;color:#513d22;box-shadow:inset 0 -3px #e7aa50}
+.sideW{background:white;padding:18px;border-radius:22px;min-width:0}
+.sideW h2{margin:0 0 6px}
+#rackW{grid-template-columns:repeat(8,minmax(0,1fr));padding:0;background:none;margin:18px 0 9px;gap:3px}
+#rackW button.chosen{background:#146756;color:white;translate:0 -6px;box-shadow:inset 0 -3px #074b42}
+#rackW button:disabled{opacity:.24}
+#wtMsg{font-size:14px;min-height:44px;margin:7px 0}
+.actionsW button{padding:9px 6px;flex:1;font-size:14px}
+.miniW button:not(.primary){border:none;font-size:13px;background:transparent}
+.lastW{font-size:14px;color:#4b5c58}
+.wt button.soundW{display:inline-block;background:#eef5ef;color:var(--leaf);font-size:14px;padding:6px 10px;min-height:32px;margin:2px}
+#bankW input{width:100%;padding:12px;border-radius:14px;border:1px solid #dce7df;font-size:16px}
+#wordsW{max-height:210px;overflow:auto;margin-top:8px}
+.think{animation:drift .4s ease-in-out infinite alternate;text-align:center;padding:15px}
+@media(max-width:760px){.wt{max-width:480px}.modes,.fieldW{grid-template-columns:1fr;gap:8px}.modes button{padding:14px 18px;gap:4px}.topW>b{font-size:19px}.topW button{padding:8px;font-size:13px}.scoreW{margin:8px 0;padding:6px 9px}.scoreW img{width:27px}.scoreW b{font-size:20px}.scoreW div{gap:4px;font-size:14px}.scoreW span{font-size:10px}.sideW{padding:10px}.sideW h2{font-size:17px;display:inline;margin-right:5px}.sideW .lastW{display:inline}#wtBoard{gap:3px;padding:7px;border-radius:14px}#wtBoard button{border-radius:6px}#rackW{margin-top:11px}#wtMsg{min-height:22px}.actionsW button{padding:7px 4px}.wt .heroNew{padding:15px}.wt .heroNew p{margin:5px 0 10px}}
 </style><body class="gate"><script type="text/plain" id="inkLicenses">
 Japanese stroke paths adapted from KanjiVG © Ulrich Apel and contributors, via @madcat/kanjivg 5.0.0. Paths sampled, paired and scaled for practice. Adapted stroke data licensed CC BY-SA 3.0. https://kanjivg.tagaini.net/ · https://creativecommons.org/licenses/by-sa/3.0/
 Japanese readings and study groups adapted from KANJIDIC2 © Electronic Dictionary Research and Development Group, via kanjidic2-json. Readings selected for display, extra characters grouped with advanced practice. Adapted dictionary entries licensed CC BY-SA 4.0. https://www.edrdg.org/wiki/KANJIDIC_Project.html · https://creativecommons.org/licenses/by-sa/4.0/
@@ -524,7 +569,7 @@ function readingAt(s,i){
  return syllables[s[i]]
 }
 function annotate(){
- if(page==='write'||page==='paper'||L()!==1||!db?.roman)return
+ if(page==='trails'||page==='write'||page==='paper'||L()!==1||!db?.roman)return
  const walk=document.createTreeWalker(root,4),nodes=[]
  while(walk.nextNode()){
  let t=walk.currentNode
@@ -817,7 +862,7 @@ function syncTrail(){
  persist()
 }
 function nav(){
- let tab=['mock','report','tests'].includes(page)?'tests':['games','match','sentence','grammar','hunt','gap'].includes(page)?'games':'home'
+ let tab=['mock','report','tests'].includes(page)?'tests':['games','trails','match','sentence','grammar','hunt','gap'].includes(page)?'games':'home'
  $('nav').innerHTML=[['home','Learn'],['tests','Tests'],['games','Games'],['prefs','Settings']].map(([p,t])=>btn(t,"go('"+p+"')",(page==='prefs'?page:tab)===p?'active':'')).join('')
  document.body.className=db.large?'large':''
  guide('Ketuk aku kalau kamu butuh bantuan.')
@@ -836,7 +881,7 @@ function tests(){
  root.innerHTML='<section class="dash">'+title('TRY OUT　/　'+AC.lev(),'Pick a skill')+'<p>Latihan mandiri Moyo. Speaking dan writing dinilai sendiri.</p>'+tiles([['Aa','Reading','Baca dan jawab',"AC.skill('Reading')"],['♫','Listening','Dengarkan lalu pilih',"AC.skill('Listening')"],['◉','Speaking','Rekam & putar kembali','AC.speakTask()'],['✎','Writing','Tulis dan cek jawaban','AC.studio(0)'],['◷','Mixed try out','Timer & latihan kustom',"go('mock')"],['↗','Results','Skor & pembahasan',"go('report')"]])+'</section>'
 }
 function games(){
- root.innerHTML='<section class="dash">'+title('PLAYROOM　/　'+routeName(),'A little brain break')+'<p>Pilih lokasi untuk permainan gambar dan kartu.</p>'+sceneSel()+'<h2>Mini games</h2>'+tiles([['…','Fill the gap','Lengkapi kalimat','daily(0,true)'],['⌕','Object hunt','Cari benda dari suaranya',"go('hunt')"],['▧','Memory flip','Cocokkan empat pasangan','memoryGame()'],['≡','Sentence scramble','Urutkan potongan kalimat',"go('sentence')"],['◎','Where’s the apple?','Main dengan kata posisi',"go('grammar')"]])+'</section>'
+ root.innerHTML='<section class="dash">'+title('PLAYROOM　/　'+routeName(),'A little brain break')+'<p>Pilih lokasi untuk permainan gambar dan kartu.</p>'+sceneSel()+'<h2>Mini games</h2>'+tiles([['✦','Word Trails','Lawan Moyo · 3 tingkat','Trails.welcome()'],['…','Fill the gap','Lengkapi kalimat','daily(0,true)'],['⌕','Object hunt','Cari benda dari suaranya',"go('hunt')"],['▧','Memory flip','Cocokkan empat pasangan','memoryGame()'],['≡','Sentence scramble','Urutkan potongan kalimat',"go('sentence')"],['◎','Where’s the apple?','Main dengan kata posisi',"go('grammar')"]])+'</section>'
 }
 let round
 function daily(j=step(),game=false){
@@ -2215,5 +2260,157 @@ function score(){
 }
 function refresh(i){paint(i);score();saveInk()}
 return {initInk,list,open,pickFamily,pickGroup,compose,writeBlock,resumeInk,hearBlock:()=>say(block(...combo)),find:v=>{query=v;offset=0;update()},filter:v=>{filter=v;offset=0;update()},turn:n=>{offset+=n;update();$('#inkSearch').scrollIntoView()},sayIt:()=>say(rows[id][4]||word()),repeat:()=>{phase=0;demo()},next:()=>{if(!phase){phase=1;demo()}else sheet()},sheet,printIt:()=>window.print(),back:()=>{if(!undo.length)return;let [i,v]=undo.pop();ink[i]=v;selectBox(i);refresh(i)},erase:()=>{if(selected<0||!ink[selected].length)return;record(selected);ink[selected]=[];refresh(selected)},resetInk:()=>{if(filled()&&confirm('Hapus semua tulisan pada lembar '+word()+'?')){ink=ink.map(()=>[]);undo=[];ink.forEach((_,i)=>paint(i));score();saveInk()}},guides:()=>{mode=(mode+1)%3;$('#sheet').className='sheet '+['','tracing','blank'][mode];$('#ghost').textContent='Pola · '+['Bertahap','Jiplak','Kosong'][mode]},another:()=>{let j=filtered.indexOf(id);if(j>=0&&j+1<filtered.length)open(filtered[j+1]);else if(L()>1)resumeInk((id+1)%rows.length);else open((id+1)%rows.length)},stopInk}
+})()
+</script><script>const Trails=(()=>{
+const banks=[{"WATER": "air", "RAIN": "hujan", "SNOW": "salju", "SKY": "langit", "AIR": "udara", "BLUE": "biru", "RED": "merah", "WHITE": "putih", "BLACK": "hitam", "GREEN": "hijau", "YELLOW": "kuning", "COLOR": "warna", "PINK": "merah muda", "LIGHT": "cahaya", "SUN": "matahari", "MOON": "bulan", "STAR": "bintang", "NIGHT": "malam", "MORNING": "pagi", "NOON": "tengah hari", "EVENING": "petang", "TODAY": "hari ini", "TOMORROW": "besok", "FRIDAY": "Jumat", "SUNDAY": "Minggu", "MONDAY": "Senin", "TUESDAY": "Selasa", "WEEK": "pekan", "MONTH": "bulan", "YEAR": "tahun", "TIME": "waktu", "CLOCK": "jam", "SPRING": "musim semi", "SUMMER": "musim panas", "AUTUMN": "musim gugur", "WINTER": "musim dingin", "WEATHER": "cuaca", "WIND": "angin", "CLOUD": "awan", "SEA": "laut", "ISLAND": "pulau", "BEACH": "pantai", "RIVER": "sungai", "LAKE": "danau", "MOUNTAIN": "gunung", "TREE": "pohon", "FOREST": "hutan", "FLOWER": "bunga", "GARDEN": "taman", "PARK": "taman umum", "LEAF": "daun", "BIRD": "burung", "CAT": "kucing", "DOG": "anjing", "FISH": "ikan", "FOX": "rubah", "RABBIT": "kelinci", "BEAR": "beruang", "PANDA": "panda", "ANIMAL": "hewan", "ZOO": "kebun binatang", "PLANT": "tanaman", "GIFT": "hadiah", "SHOP": "toko", "MARKET": "pasar", "BOOK": "buku", "BOOKSHOP": "toko buku", "LIBRARY": "perpustakaan", "SCHOOL": "sekolah", "STUDENT": "pelajar", "TEACHER": "guru", "COLLEGE": "universitas", "STUDY": "belajar", "LANGUAGE": "bahasa", "ENGLISH": "bahasa Inggris", "CHINESE": "bahasa Mandarin", "KOREAN": "bahasa Korea", "JAPANESE": "bahasa Jepang", "CHINA": "Tiongkok", "JAPAN": "Jepang", "KOREA": "Korea Selatan", "COUNTRY": "negara", "FAMILY": "keluarga", "PARENTS": "orang tua", "MOTHER": "ibu", "FATHER": "ayah", "CHILD": "anak", "BABY": "bayi", "FRIEND": "teman", "PEOPLE": "orang-orang", "PERSON": "orang", "NAME": "nama", "LIFE": "kehidupan", "LOVE": "cinta", "HEART": "hati", "HAPPY": "senang", "SMILE": "senyum", "DREAM": "mimpi", "SONG": "lagu", "MUSIC": "musik", "MOVIE": "film", "PHOTO": "foto", "CAMERA": "kamera", "PHONE": "telepon", "MOBILE": "ponsel", "TRAIN": "kereta", "CAR": "mobil", "BIKE": "sepeda", "STATION": "stasiun", "AIRPORT": "bandara", "TRAVEL": "bepergian", "ROAD": "jalan", "CITY": "kota", "TOWN": "kota kecil", "HOME": "rumah", "ROOM": "kamar", "KITCHEN": "dapur", "WINDOW": "jendela", "DOOR": "pintu", "BED": "tempat tidur", "HOTEL": "hotel", "HOSPITAL": "rumah sakit", "DOCTOR": "dokter", "NURSE": "perawat", "WORK": "pekerjaan", "MONEY": "uang", "BANK": "bank", "PAPER": "kertas", "LETTER": "surat", "HAND": "tangan", "EYE": "mata", "FACE": "wajah", "HEAD": "kepala", "MOUTH": "mulut", "EAR": "telinga", "NOSE": "hidung", "BODY": "tubuh", "FOOD": "makanan", "DRINK": "minuman", "TEA": "teh", "MILK": "susu", "COFFEE": "kopi", "JUICE": "jus", "FRUIT": "buah", "APPLE": "apel", "PEACH": "persik", "GRAPE": "anggur", "MEAT": "daging", "BEEF": "daging sapi", "PORK": "daging babi", "CHICKEN": "daging ayam", "EGG": "telur", "BREAD": "roti", "RICE": "nasi", "MEAL": "makanan", "DINNER": "makan malam", "LUNCH": "makan siang", "SALT": "garam", "SUGAR": "gula", "SOUP": "sup", "HOT": "panas", "COLD": "dingin", "BIG": "besar", "SMALL": "kecil", "GOOD": "baik", "NEW": "baru", "OLD": "lama", "FAST": "cepat", "SLOW": "lambat", "EAT": "makan", "SEE": "melihat", "GO": "pergi", "COME": "datang", "READ": "membaca", "WRITE": "menulis", "HEAR": "mendengar", "SLEEP": "tidur", "BUY": "membeli", "SELL": "menjual", "PLAY": "bermain", "WALK": "berjalan", "RUN": "berlari", "OPEN": "membuka", "CLOSE": "menutup", "FIND": "menemukan", "SIT": "duduk", "STAND": "berdiri", "WAIT": "menunggu", "AT": "di", "IT": "itu", "TO": "ke", "IN": "dalam", "ON": "di atas", "IS": "adalah", "AS": "sebagai", "BE": "menjadi", "OF": "dari", "BY": "oleh", "OR": "atau", "NO": "tidak", "SO": "jadi", "ME": "aku", "MY": "milikku", "HE": "dia", "WE": "kami", "UP": "naik", "DO": "melakukan", "IF": "jika", "US": "kami", "AN": "sebuah", "AND": "dan", "ART": "seni", "ARM": "lengan", "ANT": "semut", "APE": "kera", "ASK": "bertanya", "BAG": "tas", "BAT": "kelelawar", "BEE": "lebah", "BIT": "sedikit", "BOX": "kotak", "BUS": "bus", "CAN": "bisa", "CAP": "topi", "CUP": "cangkir", "CUT": "potong", "DAY": "hari", "END": "akhir", "FAR": "jauh", "FAT": "lemak", "FUN": "seru", "GET": "mendapatkan", "GUM": "permen karet", "HAS": "memiliki", "HAT": "topi", "HEN": "ayam betina", "HIT": "pukul", "ICE": "es", "INK": "tinta", "JAM": "selai", "KEY": "kunci", "KID": "anak", "LAW": "hukum", "LEG": "kaki", "LET": "izinkan", "LIE": "berbohong", "LOW": "rendah", "MAP": "peta", "MAT": "tikar", "MEN": "pria", "NET": "jaring", "NOT": "bukan", "NOW": "sekarang", "OIL": "minyak", "ONE": "satu", "OUR": "milik kami", "OUT": "keluar", "OWL": "burung hantu", "PAN": "wajan", "PAY": "bayar", "PEN": "pena", "PET": "hewan peliharaan", "PIG": "babi", "POT": "panci", "PUT": "letakkan", "RAT": "tikus", "RAW": "mentah", "ROW": "baris", "SAD": "sedih", "SAY": "berkata", "SET": "set", "SHE": "dia", "SIX": "enam", "SON": "putra", "TEN": "sepuluh", "THE": "kata sandang", "TOO": "juga", "TOP": "atas", "TOY": "mainan", "TWO": "dua", "USE": "memakai", "VAN": "mobil van", "WAY": "jalan", "WET": "basah", "WIN": "menang", "YES": "ya", "YOU": "kamu"}, {"天空": "langit", "空气": "udara", "蓝色": "biru", "红色": "merah", "白色": "putih", "黑色": "hitam", "绿色": "hijau", "黄色": "kuning", "颜色": "warna", "粉色": "merah muda", "阳光": "cahaya", "太阳": "matahari", "月亮": "bulan", "星星": "bintang", "夜晚": "malam", "早上": "pagi", "中午": "tengah hari", "晚上": "petang", "今天": "hari ini", "昨天": "kemarin", "明天": "besok", "星期五": "Jumat", "星期天": "Minggu", "星期一": "Senin", "星期二": "Selasa", "星期": "pekan", "月份": "bulan", "年份": "tahun", "时间": "waktu", "时钟": "jam", "春天": "musim semi", "夏天": "musim panas", "秋天": "musim gugur", "冬天": "musim dingin", "天气": "cuaca", "云朵": "awan", "大海": "laut", "岛屿": "pulau", "海边": "pantai", "河流": "sungai", "湖泊": "danau", "高山": "gunung", "树木": "pohon", "森林": "hutan", "花朵": "bunga", "花园": "taman", "公园": "taman umum", "树叶": "daun", "小鸟": "burung", "小猫": "kucing", "小狗": "anjing", "鱼类": "ikan", "狐狸": "rubah", "兔子": "kelinci", "狗熊": "beruang", "熊猫": "panda", "动物": "hewan", "动物园": "kebun binatang", "植物": "tanaman", "礼物": "hadiah", "商店": "toko", "市场": "pasar", "书本": "buku", "书店": "toko buku", "图书馆": "perpustakaan", "学校": "sekolah", "学生": "pelajar", "老师": "guru", "教室": "ruang kelas", "大学": "universitas", "学习": "belajar", "语言": "bahasa", "英语": "bahasa Inggris", "汉语": "bahasa Mandarin", "韩语": "bahasa Korea", "日语": "bahasa Jepang", "中国": "Tiongkok", "日本": "Jepang", "韩国": "Korea Selatan", "国家": "negara", "家人": "keluarga", "父母": "orang tua", "妈妈": "ibu", "爸爸": "ayah", "孩子": "anak", "宝宝": "bayi", "朋友": "teman", "人们": "orang-orang", "个人": "orang", "名字": "nama", "生活": "kehidupan", "爱情": "cinta", "内心": "hati", "开心": "senang", "笑容": "senyum", "梦想": "mimpi", "歌曲": "lagu", "音乐": "musik", "电影": "film", "照片": "foto", "相机": "kamera", "电话": "telepon", "手机": "ponsel", "火车": "kereta", "汽车": "mobil", "自行车": "sepeda", "车站": "stasiun", "机场": "bandara", "旅行": "bepergian", "道路": "jalan", "城市": "kota", "小镇": "kota kecil", "房间": "kamar", "厨房": "dapur", "窗户": "jendela", "大门": "pintu", "睡床": "tempat tidur", "酒店": "hotel", "医院": "rumah sakit", "医生": "dokter", "护士": "perawat", "工作": "pekerjaan", "金钱": "uang", "银行": "bank", "纸张": "kertas", "书信": "surat", "手掌": "tangan", "眼睛": "mata", "脸蛋": "wajah", "头部": "kepala", "嘴巴": "mulut", "耳朵": "telinga", "鼻子": "hidung", "身体": "tubuh", "食物": "makanan", "饮料": "minuman", "茶水": "teh", "牛奶": "susu", "咖啡": "kopi", "果汁": "jus", "水果": "buah", "苹果": "apel", "桃子": "persik", "葡萄": "anggur", "西瓜": "semangka", "肉类": "daging", "牛肉": "daging sapi", "猪肉": "daging babi", "鸡肉": "daging ayam", "鸡蛋": "telur", "面包": "roti", "米饭": "nasi", "饭菜": "makanan", "晚饭": "makan malam", "午饭": "makan siang", "食盐": "garam", "白糖": "gula", "汤水": "sup", "寒冷": "dingin", "很大": "besar", "很小": "kecil", "很好": "baik", "新的": "baru", "旧的": "lama", "快速": "cepat", "缓慢": "lambat", "吃饭": "makan", "看见": "melihat", "过来": "datang", "阅读": "membaca", "写字": "menulis", "听见": "mendengar", "睡觉": "tidur", "购买": "membeli", "出售": "menjual", "玩耍": "bermain", "走路": "berjalan", "跑步": "berlari", "打开": "membuka", "关上": "menutup", "找到": "menemukan", "坐下": "duduk", "起立": "berdiri", "等待": "menunggu", "大家": "semuanya", "大家好": "halo semua", "你好": "halo", "您好": "halo sopan", "好人": "orang baik", "中国人": "orang Tiongkok", "日本人": "orang Jepang", "韩国人": "orang Korea", "好吃": "enak", "好看": "bagus dilihat", "好听": "merdu", "喜欢": "suka", "谢谢": "terima kasih", "再见": "sampai jumpa", "看书": "membaca buku", "书包": "tas sekolah", "书房": "ruang baca", "书桌": "meja belajar", "桌子": "meja", "椅子": "kursi", "杯子": "gelas", "水杯": "gelas air", "开水": "air matang", "热水": "air panas", "冷水": "air dingin", "下雨": "turun hujan", "雨天": "hari hujan", "下雪": "turun salju", "下车": "turun kendaraan", "上车": "naik kendaraan", "上下": "atas bawah", "上午": "pagi", "下午": "sore", "中学": "sekolah menengah", "小学": "sekolah dasar", "小学生": "murid SD", "大学生": "mahasiswa", "同学": "teman sekelas", "生日": "ulang tahun", "明年": "tahun depan", "今年": "tahun ini", "去年": "tahun lalu", "年月": "tahun dan bulan", "月光": "sinar bulan", "白天": "siang hari", "每天": "setiap hari", "一天": "sehari", "后天": "lusa", "前天": "dua hari lalu", "早饭": "sarapan", "饭店": "restoran", "商场": "mal", "超市": "supermarket", "水果店": "toko buah", "苹果汁": "jus apel", "奶茶": "teh susu", "红茶": "teh hitam", "绿茶": "teh hijau", "茶叶": "daun teh", "茶杯": "cangkir teh", "面条": "mi", "面包店": "toko roti", "蛋糕": "kue", "生日蛋糕": "kue ulang tahun", "花店": "toko bunga", "花生": "kacang tanah", "花茶": "teh bunga", "公车": "bus", "司机": "pengemudi", "飞机": "pesawat", "飞鸟": "burung terbang", "电视": "televisi", "电脑": "komputer", "电子": "elektronik", "电车": "trem", "车票": "tiket kendaraan", "火车站": "stasiun kereta", "火山": "gunung berapi", "山水": "pemandangan alam", "山上": "di gunung", "高兴": "gembira", "快乐": "bahagia", "女朋友": "pacar perempuan", "男朋友": "pacar laki-laki", "女人": "perempuan", "男人": "laki-laki", "女儿": "anak perempuan", "儿子": "anak laki-laki", "小孩": "anak kecil", "回家": "pulang", "回国": "kembali ke negara asal", "出门": "keluar rumah", "门口": "pintu masuk", "入口": "pintu masuk", "出口": "pintu keluar", "人口": "populasi", "工人": "pekerja", "大人": "orang dewasa", "人家": "orang lain", "手表": "jam tangan", "手工": "kerajinan", "手术": "operasi", "手心": "telapak tangan", "中心": "pusat", "心情": "suasana hati", "放心": "tenang", "小心": "hati-hati", "汉字": "aksara Han", "中文": "bahasa Mandarin", "文字": "tulisan", "日文": "bahasa Jepang", "英文": "bahasa Inggris", "文化": "budaya", "化学": "kimia", "数学": "matematika", "科学": "sains", "校长": "kepala sekolah", "长大": "tumbuh dewasa", "大多数": "mayoritas", "大学校长": "rektor", "学生会": "organisasi siswa", "开会": "rapat", "会议": "pertemuan", "小时": "jam", "时候": "saat", "有空": "punya waktu luang", "没有": "tidak punya", "可以": "boleh", "以后": "setelahnya", "以前": "sebelumnya", "现在": "sekarang", "正在": "sedang", "一起": "bersama", "起床": "bangun tidur", "早安": "selamat pagi", "晚安": "selamat malam", "安全": "aman", "平安": "selamat"}, {"みず": "air", "あめ": "hujan", "ゆき": "salju", "そら": "langit", "くうき": "udara", "あお": "biru", "あか": "merah", "しろ": "putih", "くろ": "hitam", "みどり": "hijau", "きいろ": "kuning", "いろ": "warna", "ももいろ": "merah muda", "ひかり": "cahaya", "たいよう": "matahari", "つき": "bulan", "ほし": "bintang", "よる": "malam", "あさ": "pagi", "ひる": "tengah hari", "ゆうがた": "petang", "きょう": "hari ini", "きのう": "kemarin", "あした": "besok", "きんようび": "Jumat", "にちようび": "Minggu", "げつようび": "Senin", "かようび": "Selasa", "しゅう": "pekan", "とし": "tahun", "じかん": "waktu", "とけい": "jam", "はる": "musim semi", "なつ": "musim panas", "あき": "musim gugur", "ふゆ": "musim dingin", "てんき": "cuaca", "かぜ": "angin", "くも": "awan", "うみ": "laut", "しま": "pulau", "はまべ": "pantai", "かわ": "sungai", "みずうみ": "danau", "やま": "gunung", "もり": "hutan", "はな": "bunga", "にわ": "taman", "こうえん": "taman umum", "はっぱ": "daun", "とり": "burung", "ねこ": "kucing", "いぬ": "anjing", "さかな": "ikan", "きつね": "rubah", "うさぎ": "kelinci", "くま": "beruang", "ぱんだ": "panda", "どうぶつ": "hewan", "どうぶつえん": "kebun binatang", "しょくぶつ": "tanaman", "おくりもの": "hadiah", "みせ": "toko", "いちば": "pasar", "ほん": "buku", "ほんや": "toko buku", "としょかん": "perpustakaan", "がっこう": "sekolah", "がくせい": "pelajar", "せんせい": "guru", "きょうしつ": "ruang kelas", "だいがく": "universitas", "べんきょう": "belajar", "ことば": "bahasa", "えいご": "bahasa Inggris", "ちゅうごくご": "bahasa Mandarin", "かんこくご": "bahasa Korea", "にほんご": "bahasa Jepang", "ちゅうごく": "Tiongkok", "にほん": "Jepang", "かんこく": "Korea Selatan", "くに": "negara", "かぞく": "keluarga", "りょうしん": "orang tua", "はは": "ibu", "ちち": "ayah", "こども": "anak", "あかちゃん": "bayi", "ともだち": "teman", "ひとびと": "orang-orang", "ひと": "orang", "なまえ": "nama", "せいかつ": "kehidupan", "あい": "cinta", "こころ": "hati", "うれしい": "senang", "えがお": "senyum", "ゆめ": "mimpi", "うた": "lagu", "おんがく": "musik", "えいが": "film", "しゃしん": "foto", "かめら": "kamera", "でんわ": "telepon", "けいたい": "ponsel", "でんしゃ": "kereta", "くるま": "mobil", "じてんしゃ": "sepeda", "えき": "stasiun", "くうこう": "bandara", "りょこう": "bepergian", "みち": "jalan", "とかい": "kota", "まち": "kota kecil", "いえ": "rumah", "へや": "kamar", "だいどころ": "dapur", "まど": "jendela", "とびら": "pintu", "ベッド": "tempat tidur", "ホテル": "hotel", "びょういん": "rumah sakit", "いしゃ": "dokter", "かんごし": "perawat", "しごと": "pekerjaan", "おかね": "uang", "ぎんこう": "bank", "かみ": "kertas", "てがみ": "surat", "かお": "wajah", "あたま": "kepala", "くち": "mulut", "みみ": "telinga", "からだ": "tubuh", "たべもの": "makanan", "のみもの": "minuman", "おちゃ": "teh", "ぎゅうにゅう": "susu", "コーヒー": "kopi", "ジュース": "jus", "くだもの": "buah", "りんご": "apel", "もも": "persik", "ぶどう": "anggur", "すいか": "semangka", "にく": "daging", "ぎゅうにく": "daging sapi", "ぶたにく": "daging babi", "とりにく": "daging ayam", "たまご": "telur", "パン": "roti", "ごはん": "nasi", "しょくじ": "makanan", "ばんごはん": "makan malam", "ひるごはん": "makan siang", "しお": "garam", "さとう": "gula", "スープ": "sup", "あつい": "panas", "さむい": "dingin", "おおきい": "besar", "ちいさい": "kecil", "いい": "baik", "あたらしい": "baru", "ふるい": "lama", "はやい": "cepat", "おそい": "lambat", "たべる": "makan", "みる": "melihat", "いく": "pergi", "くる": "datang", "よむ": "membaca", "かく": "menulis", "きく": "mendengar", "ねる": "tidur", "かう": "membeli", "うる": "menjual", "あそぶ": "bermain", "あるく": "berjalan", "はしる": "berlari", "あける": "membuka", "しめる": "menutup", "みつける": "menemukan", "すわる": "duduk", "たつ": "berdiri", "まつ": "menunggu", "あおい": "biru", "あかい": "merah", "しろい": "putih", "くろい": "hitam", "うまい": "enak", "うま": "kuda", "まる": "lingkaran", "まるい": "bulat", "あまい": "manis", "あさごはん": "sarapan", "たこ": "gurita", "たぬき": "anjing rakun", "たけ": "bambu", "いけ": "kolam", "いし": "batu", "すし": "sushi", "ほしい": "ingin", "かさ": "payung", "さくら": "sakura", "おかし": "camilan", "おとな": "orang dewasa", "おと": "suara", "いま": "sekarang", "ここ": "di sini", "そこ": "di situ", "どこ": "di mana", "これ": "ini", "それ": "itu", "だれ": "siapa", "なに": "apa", "つくえ": "meja", "うえ": "atas", "した": "bawah", "みぎ": "kanan", "ひだり": "kiri", "となり": "sebelah", "まえ": "depan", "うしろ": "belakang", "しんぶん": "koran", "でんき": "listrik", "うたう": "menyanyi", "はなす": "berbicara", "はし": "jembatan", "ふね": "kapal", "こえ": "suara", "おみせ": "toko", "みなみ": "selatan", "きた": "utara", "きる": "memakai", "ある": "ada", "いる": "ada", "する": "melakukan", "つくる": "membuat", "かえる": "pulang", "あう": "bertemu", "おきる": "bangun", "わかる": "mengerti", "わたし": "saya", "あなた": "kamu", "やすみ": "libur", "すき": "suka", "だいすき": "sangat suka", "だいがくせい": "mahasiswa", "だいじ": "penting", "いち": "satu", "さん": "tiga", "よん": "empat", "ろく": "enam", "なな": "tujuh", "はち": "delapan", "きゅう": "sembilan", "じゅう": "sepuluh", "ありがとう": "terima kasih", "ごめん": "maaf", "いす": "kursi", "すな": "pasir", "さる": "monyet", "あし": "kaki", "かいしゃ": "perusahaan", "にほんじん": "orang Jepang", "バス": "bus", "アイス": "es krim", "カメラ": "kamera", "カード": "kartu", "カフェ": "kafe", "ミルク": "susu", "ケーキ": "kue", "チーズ": "keju", "チーズケーキ": "kue keju", "ゲーム": "permainan", "スーパー": "supermarket", "スキー": "ski", "テスト": "tes", "テレビ": "televisi", "ラジオ": "radio", "パソコン": "komputer", "ペン": "pena", "ノート": "buku catatan", "ボール": "bola", "サッカー": "sepak bola", "タクシー": "taksi", "コート": "mantel", "テーブル": "meja", "バター": "mentega", "リンゴ": "apel", "オレンジ": "jeruk", "レストラン": "restoran"}, {"하늘": "langit", "공기": "udara", "파랑": "biru", "빨강": "merah", "하양": "putih", "검정": "hitam", "초록": "hijau", "노랑": "kuning", "색깔": "warna", "분홍색": "merah muda", "햇빛": "cahaya", "태양": "matahari", "아침": "pagi", "정오": "tengah hari", "저녁": "petang", "오늘": "hari ini", "어제": "kemarin", "내일": "besok", "금요일": "Jumat", "일요일": "Minggu", "월요일": "Senin", "화요일": "Selasa", "일주일": "pekan", "연도": "tahun", "시간": "waktu", "시계": "jam", "여름": "musim panas", "가을": "musim gugur", "겨울": "musim dingin", "날씨": "cuaca", "바람": "angin", "구름": "awan", "바다": "laut", "해변": "pantai", "호수": "danau", "나무": "pohon", "정원": "taman", "공원": "taman umum", "나뭇잎": "daun", "고양이": "kucing", "강아지": "anjing", "물고기": "ikan", "여우": "rubah", "토끼": "kelinci", "판다": "panda", "동물": "hewan", "동물원": "kebun binatang", "식물": "tanaman", "선물": "hadiah", "가게": "toko", "시장": "pasar", "서점": "toko buku", "도서관": "perpustakaan", "학교": "sekolah", "학생": "pelajar", "선생님": "guru", "교실": "ruang kelas", "대학": "universitas", "공부": "belajar", "언어": "bahasa", "영어": "bahasa Inggris", "중국어": "bahasa Mandarin", "한국어": "bahasa Korea", "일본어": "bahasa Jepang", "중국": "Tiongkok", "일본": "Jepang", "한국": "Korea Selatan", "나라": "negara", "가족": "keluarga", "부모님": "orang tua", "엄마": "ibu", "아빠": "ayah", "아이": "anak", "아기": "bayi", "친구": "teman", "사람들": "orang-orang", "사람": "orang", "이름": "nama", "생활": "kehidupan", "사랑": "cinta", "마음": "hati", "행복하다": "senang", "미소": "senyum", "노래": "lagu", "음악": "musik", "영화": "film", "사진": "foto", "카메라": "kamera", "전화": "telepon", "휴대폰": "ponsel", "기차": "kereta", "자동차": "mobil", "자전거": "sepeda", "공항": "bandara", "여행": "bepergian", "도로": "jalan", "도시": "kota", "마을": "kota kecil", "부엌": "dapur", "창문": "jendela", "대문": "pintu", "침대": "tempat tidur", "호텔": "hotel", "병원": "rumah sakit", "의사": "dokter", "간호사": "perawat", "은행": "bank", "종이": "kertas", "편지": "surat", "얼굴": "wajah", "머리": "kepala", "음식": "makanan", "음료": "minuman", "우유": "susu", "커피": "kopi", "주스": "jus", "과일": "buah", "사과": "apel", "복숭아": "persik", "포도": "anggur", "수박": "semangka", "고기": "daging", "소고기": "daging sapi", "돼지고기": "daging babi", "닭고기": "daging ayam", "달걀": "telur", "식사": "makanan", "저녁밥": "makan malam", "점심": "makan siang", "소금": "garam", "설탕": "gula", "수프": "sup", "뜨겁다": "panas", "춥다": "dingin", "크다": "besar", "작다": "kecil", "좋다": "baik", "새롭다": "baru", "오래되다": "lama", "빠르다": "cepat", "느리다": "lambat", "먹다": "makan", "보다": "melihat", "가다": "pergi", "오다": "datang", "읽다": "membaca", "쓰다": "menulis", "듣다": "mendengar", "자다": "tidur", "사다": "membeli", "팔다": "menjual", "놀다": "bermain", "걷다": "berjalan", "달리다": "berlari", "열다": "membuka", "닫다": "menutup", "찾다": "menemukan", "앉다": "duduk", "서다": "berdiri", "기다리다": "menunggu", "한국인": "orang Korea", "한국말": "bahasa Korea", "한글": "aksara Korea", "국어": "bahasa nasional", "외국": "luar negeri", "외국인": "orang asing", "외국어": "bahasa asing", "미국": "Amerika Serikat", "중국인": "orang Tiongkok", "일본인": "orang Jepang", "어머니": "ibu", "아버지": "ayah", "아들": "anak laki-laki", "아침밥": "sarapan", "아이스크림": "es krim", "아파트": "apartemen", "어린이": "anak", "이야기": "cerita", "가방": "tas", "방학": "liburan sekolah", "대학생": "mahasiswa", "대학교": "universitas", "고등학교": "SMA", "중학교": "SMP", "초등학교": "SD", "학교생활": "kehidupan sekolah", "교과서": "buku pelajaran", "학원": "tempat les", "음악가": "musisi", "가수": "penyanyi", "작가": "penulis", "화가": "pelukis", "영화관": "bioskop", "도시락": "bekal makan", "지하철": "kereta bawah tanah", "기차역": "stasiun kereta", "역사": "sejarah", "회사": "perusahaan", "회사원": "karyawan", "직원": "staf", "사전": "kamus", "사진기": "kamera", "전화기": "pesawat telepon", "전화번호": "nomor telepon", "핸드폰": "ponsel", "남자": "laki-laki", "여자": "perempuan", "남자친구": "pacar laki-laki", "여자친구": "pacar perempuan", "나비": "kupu-kupu", "무지개": "pelangi", "물병": "botol air", "손님": "tamu", "동생": "adik", "생일": "ulang tahun", "생선": "ikan konsumsi", "일기": "buku harian", "일상": "keseharian", "주말": "akhir pekan", "과자": "camilan", "자두": "prem", "거울": "cermin", "서울": "Seoul", "점심밥": "makan siang", "음식점": "restoran", "식당": "rumah makan", "당근": "wortel", "김밥": "gimbap", "김치": "kimchi", "김치찌개": "sup kimchi", "비빔밥": "bibimbap", "비행기": "pesawat", "운동": "olahraga", "운동장": "lapangan olahraga", "시간표": "jadwal", "시작": "awal", "공부하다": "belajar", "좋아하다": "menyukai", "사랑하다": "mencintai", "하다": "melakukan", "마시다": "minum", "만나다": "bertemu", "만들다": "membuat", "배우다": "belajar", "일하다": "bekerja", "감사하다": "berterima kasih", "예쁘다": "cantik", "귀엽다": "lucu", "맛있다": "enak", "있다": "ada", "없다": "tidak ada", "나가다": "keluar", "들어가다": "masuk", "돌아오다": "kembali", "나오다": "keluar", "다리": "kaki atau jembatan", "다음": "berikutnya", "다른": "lain", "다시": "lagi", "다섯": "lima", "하나": "satu", "하루": "satu hari", "바지": "celana", "모자": "topi", "모두": "semua", "두부": "tahu", "부모": "orang tua", "우산": "payung", "산책": "jalan santai", "책상": "meja belajar", "상자": "kotak"}]
+const levels=['Easy','Medium','Hard'],pick=a=>a[Math.floor(Math.random()*a.length)],mid=40
+let g,dict,words,candidates=[],draft={},hand=-1,msg='',timer,bookOpen=false
+const id=()=>'trails1-'+key(),keep=()=>save(id(),JSON.stringify(g))
+const button=(label,fn,cls='')=>btn(label,'Trails.'+fn,cls)
+function setup(){
+ dict=new Map(Object.entries(banks[L()]))
+ for(let group of sets)for(let row of group){
+ let w=row[5+L()].split('|')[0].trim()
+ if(!L())w=w.toUpperCase()
+ if(!dict.has(w)&&[/^[A-Z]+$/,/^[㐀-鿿]+$/,/^[ぁ-ゖァ-ヺー]+$/,/^[가-힣]+$/][L()].test(w)&&w.length>=2&&w.length<=8)dict.set(w,row[3])
+ }
+ words=[...dict.keys()]
+}
+function welcome(){
+ stop();endMic();clearTimeout(timer);page='trails';nav();scrollTo(0,0);setup()
+ g=JSON.parse(read(id())||'null')
+ root.innerHTML='<div class="wt lobby"><div class="heroNew"><div><small>'+names[L()]+'　·　VS COMPUTER</small><h1>Word Trails</h1><p>Susun kata silang dengan '+['huruf','Hanzi','Hiragana dan Katakana','blok Hangul'][L()]+'. Kumpulkan poin terbanyak dalam 5 ronde.</p>'+button('← Games','exit()')+'</div>'+petPic+'</div>'+(g&&!g.end?button('Lanjut ronde '+(1+Math.floor(g.turn/2))+' · '+levels[g.level]+'　'+g.score.join(' – '),'resume()','primary resume'):'')+'<h2>Pilih lawanmu</h2><div class="modes">'+levels.map((l,i)=>button('<b>'+['🌱','🌻','🏆'][i]+'　'+l+'</b><span>'+['Moyo memilih langkah ringan.','Moyo mengincar skor menengah.','Moyo mengambil skor tertinggi.'][i]+'</span><strong>Mulai →</strong>','start('+i+')')).join('')+'</div>'+rules()+'</div>'
+}
+function rules(){return '<details class="how"><summary>Cara bermain · '+dict.size+' kata</summary><p>Ketuk keping, lalu ketuk kotak. Kamu juga bisa menyeret keping. Ketuk lagi keping di papan untuk menariknya kembali.</p><p>Kata pertama melewati ☆. Berikutnya, gunakan minimal satu huruf yang sudah ada. Baca dari kiri atau dari atas. Semua kata yang terbentuk harus ada di bank kata. Jangan ulangi kata yang sudah dimainkan.</p><p>Setiap karakter bernilai 2 poin. Kotak emas menambah 3 poin saat pertama kali ditutup. Setiap kata silang tambahan ikut dihitung. Gunakan Petunjuk untuk melihat arti dan posisi, lalu ketuk lagi untuk contoh.</p><p>Setiap giliran mendapat rak baru berisi 8 keping yang bisa dimainkan. Kalau papan buntu, papan baru dimulai dengan skor tetap. Lewati giliran untuk mendapat 0 poin.</p></details>'}
+function start(level){
+ if(g&&!g.end&&!confirm('Mulai pertandingan baru dan ganti pertandingan tersimpan?'))return
+ g={level,turn:0,score:[0,0],log:[],board:Array(81).fill(''),used:[],end:false,bonus:shuffle(Array.from({length:81},(_,i)=>i).filter(i=>i!==mid)).slice(0,16)}
+ deal()
+}
+function step(i,d){let j=i+d;return j<0||j>80||Math.abs(d)===1&&Math.floor(j/9)!==Math.floor(i/9)?-1:j}
+function moves(){
+ let b=g.board,out=[],empty=!b.some(Boolean),seen=new Set(g.used),anchors={}
+ b.forEach((c,i)=>{if(c)(anchors[c]??=[]).push(i)})
+ for(let w of words){
+ if(seen.has(w))continue
+ for(let d of [1,9]){
+ let tested=new Set()
+ for(let t=0;t<w.length;t++)for(let a of empty?[mid]:anchors[w[t]]||[]){
+ let i=a-d*t,end=i+d*(w.length-1)
+ if(i<0||end>80||d===1&&Math.floor(i/9)!==Math.floor(end/9)||tested.has(i))continue
+ tested.add(i)
+ if(b[step(i,-d)]||b[step(end,d)])continue
+ let add={},all=[],points=w.length*2,valid=true,formed=[w],p=d===1?9:1
+ for(let j=0;j<w.length;j++){
+ let x=i+j*d,c=w[j];all.push(x)
+ if(b[x]){if(b[x]!==c){valid=false;break}continue}
+ add[x]=c;if(g.bonus.includes(x))points+=3
+ let side=c
+ for(let y=step(x,-p);b[y];y=step(y,-p))side=b[y]+side
+ for(let y=step(x,p);b[y];y=step(y,p))side+=b[y]
+ if(side.length>1){
+ if(!dict.has(side)||seen.has(side)||formed.includes(side)){valid=false;break}
+ formed.push(side);points+=2*side.length
+ }
+ }
+ if(valid&&Object.keys(add).length)out.push({w,points,add,all,formed})
+ }
+ }
+ }
+ return out
+}
+function need(m,rack){let r=rack.slice(),miss=[]
+ for(let c of Object.values(m.add)){let x=r.indexOf(c);if(x<0)miss.push(c);else r.splice(x,1)}
+ return miss}
+function deal(){
+ let possible=moves();g.fresh=false
+ if(!possible.length){g.board.fill('');g.fresh=true;possible=moves()}
+ if(!g.board.some(Boolean)){
+ let links={}
+ for(let w of words)if(!g.used.includes(w))for(let c of new Set(w))links[c]=(links[c]||0)+1
+ let starts=possible.filter(m=>[...m.w].some(c=>links[c]>=4))
+ if(starts.length)possible=starts
+ }
+ let bag=[]
+ for(let m of shuffle(possible)){
+ let extra=need(m,bag)
+ if(bag.length+extra.length<=8)bag.push(...extra)
+ if(bag.length===8)break
+ }
+ while(bag.length<8)bag.push(pick(pick(words)))
+ g.rack=shuffle(bag);keep();resume(possible)
+}
+function resume(possible){
+ clearTimeout(timer);cue=null;draft={};hand=-1;msg='';bookOpen=false
+ candidates=g.end?[]:(possible||moves()).filter(m=>!need(m,g.rack).length).sort((a,b)=>a.points-b.points)
+ render();scrollTo(0,0)
+ if(!g.end&&g.turn%2){
+ const match=g
+ timer=setTimeout(()=>{if(page!=='trails'||match!==g||!$('#wtBoard'))return
+ let n=candidates.length-1
+ commit(candidates[g.level===2?n:g.level===1?Math.round(n*.58):Math.floor(Math.random()*(Math.floor(n*.25)+1))])
+ },850)
+ }
+}
+function render(){
+ let last=g.log.at(-1),cpu=g.turn%2,done=g.end
+ let status=done?(g.score[0]===g.score[1]?'Seri!':g.score[0]>g.score[1]?'Kamu menang!':'Moyo menang!'):cpu?'Moyo berpikir…':'Giliranmu'
+ root.innerHTML='<div class="wt"><div class="topW">'+button('‹ Games','exit()')+'<b>Word Trails</b>'+button(levels[g.level]+' ⚙','welcome()')+'</div><div class="scoreW"><div>Kamu <b>'+g.score[0]+'</b></div><span>RONDE '+Math.min(5,1+Math.floor(g.turn/2))+' / 5</span><div>'+petPic+' Moyo <b>'+g.score[1]+'</b></div></div><div class="fieldW"><div id="wtBoard" aria-label="Papan kata"></div><div class="sideW"><h2>'+status+'</h2><div class="lastW">'+(last?recap(last):'Kata pertama melewati ☆')+'</div>'+(done?'<div class="row">'+button('Main lagi','start('+g.level+')','primary')+button('Ganti level','welcome()')+'</div>':cpu?'<div class="think">●　●　●</div>':'<div id="rackW"></div><div id="wtMsg" role="status"></div><div class="actionsW">'+button('↶ Tarik','clearTiles()')+button('Petunjuk','hint()','mint')+button('Mainkan','play()','primary')+'</div><div class="actionsW miniW">'+button('Acak','mix()')+button('Bank kata','toggle()')+button('Lewati','skip()')+'</div><div id="bankW" hidden><input id="queryW" placeholder="Cari kata atau arti" oninput="Trails.search()"><div id="wordsW"></div></div>')+'</div></div>'+rules()+'<details '+(done?'open':'')+'><summary>Riwayat kata · '+g.log.length+'</summary>'+g.log.map(x=>'<div class="lastW">'+recap(x)+'</div>').reverse().join('')+'</details></div>'
+ paint()
+}
+function recap(x){return (x.cpu?'Moyo':'Kamu')+' · '+(x.w?x.formed.map(w=>listen(w)).join(' + ')+' <b>+'+x.points+'</b>':'Lewat')}
+function listen(w){return button('▷ '+w+' · '+esc(dict.get(w)),'hear('+words.indexOf(w)+')','soundW')}
+function mine(){return page==='trails'&&g&&!g.end&&g.turn%2===0&&$('#rackW')}
+let cue=null
+function paint(){
+ let last=g.log.at(-1),active=mine()
+ $('#wtBoard').innerHTML=g.board.map((c,i)=>{
+ let tile=g.rack[draft[i]],gold=g.bonus.includes(i),lit=cue&&cue.add[i]
+ let cls=c?(last?.all?.includes(i)&&!g.fresh?'recent':'fixed'):tile?'put':lit?'tip':gold?'gold':''
+ return '<button class="'+cls+'" aria-label="Baris '+(1+Math.floor(i/9))+' kolom '+(1+i%9)+' '+(c||tile||'')+'" onclick="Trails.cell('+i+')" ondragover="event.preventDefault()" ondrop="event.preventDefault();Trails.cell('+i+')">'+(c||tile||(i===mid?'☆':gold?'+3':''))+'</button>'
+ }).join('')
+ if(!active)return
+ let used=Object.values(draft)
+ $('#rackW').innerHTML=g.rack.map((c,i)=>'<button '+(used.includes(i)?'disabled':'draggable="true"')+' ondragstart="Trails.drag('+i+',event)" onclick="Trails.select('+i+')" class="'+(i===hand?'chosen':'')+'">'+c+'</button>').join('')
+ let fit=matchDraft()
+ $('#wtMsg').textContent=msg||(fit?fit.w+' · '+dict.get(fit.w)+'  +'+fit.points+' poin':'')||(hand>=0?'Pilih kotak untuk '+g.rack[hand]:g.fresh?'Papan baru · mulai lagi di ☆':g.turn?'Silangkan kata baru dengan keping di papan.':'Ketuk keping, lalu pilih kotak.')
+}
+function cell(i){
+ if(!mine())return
+ if(g.board[i]){msg='Gunakan '+g.board[i]+' sebagai bagian dari kata barumu.'}
+ else if(i in draft){delete draft[i];msg='';hand=-1}
+ else if(hand>=0&&!Object.values(draft).includes(hand)){draft[i]=hand;hand=-1;msg=''}
+ else msg='Pilih keping dari rak dulu.'
+ paint()
+}
+function select(i){if(mine()){hand=hand===i?-1:i;msg='';paint()}}
+function clearTiles(){draft={};hand=-1;msg='';cue=null;paint()}
+function mix(){g.rack=shuffle(g.rack);keep();clearTiles()}
+function hint(){
+ if(!mine())return
+ if(!cue){cue=pick(candidates);draft={};hand=-1;msg='Kotak hijau · '+dict.get(cue.w)+' · '+cue.w.length+' karakter. Ketuk Petunjuk lagi untuk contoh.'}
+ else{let copy=g.rack.slice();draft={};hand=-1;for(let [i,c] of Object.entries(cue.add)){let j=copy.indexOf(c);draft[i]=j;copy[j]=null}msg=cue.w+' · '+dict.get(cue.w)+' · '+cue.points+' poin';cue=null}
+ paint()
+}
+function matchDraft(){
+ let keys=Object.keys(draft)
+ return candidates.find(x=>Object.keys(x.add).length===keys.length&&keys.every(i=>x.add[i]===g.rack[draft[i]]))
+}
+function play(){
+ if(!mine())return
+ let keys=Object.keys(draft),m=matchDraft()
+ if(m)commit(m)
+ else{msg=!keys.length?'Letakkan keping dulu.':!g.board.some(Boolean)&&!(mid in draft)?'Kata pertama harus melewati ☆.':'Belum cocok. Cek bank kata, arah, dan semua persilangan.';paint()}
+}
+function commit(m){
+ let cpu=g.turn%2
+ cue=null
+ if(m){Object.assign(g.board,m.add);g.score[cpu]+=m.points;g.used.push(...m.formed)}
+ g.log.push({...m,cpu});g.turn++
+ if(g.turn===10){g.end=true;keep();resume()}else deal()
+}
+function toggle(){let b=$('#bankW');b.hidden=!b.hidden;if(!b.hidden){search();$('#queryW').focus()}}
+function search(){let q=$('#queryW').value.toLowerCase();$('#wordsW').innerHTML=words.filter(w=>(w+' '+dict.get(w)).toLowerCase().includes(q)).map(listen).join('')||'Tidak ditemukan'}
+return {welcome,start,resume,cell,select,hint,clearTiles,mix,play,toggle,search,hear:i=>say(words[i]),exit:()=>go('games'),skip:()=>{if(mine()&&confirm('Lewati giliran ini?'))commit(null)},drag:(i,e)=>{hand=i;e.dataTransfer.setData('text/plain',g.rack[i])}}
 })()
 </script></html>
